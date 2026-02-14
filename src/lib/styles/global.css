@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: #000;
+	font-family: 'Inter', sans-serif;
+	color: #fff;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Layout ─────────────────────────────────────── */
+.app-container {
+	position: relative;
+	width: 100vw;
+	height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+/* ── Background layers ──────────────────────────── */
+.background-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.background-layer .bg-surface {
+	position: absolute;
+	inset: -40px;
+	width: calc(100% + 80px);
+	height: calc(100% + 80px);
+	object-fit: cover;
+	transition: opacity 1s ease-in-out;
+}
+
+.background-layer .bg-gradient {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transition: opacity 1s ease-in-out;
+}
+
+.bg-dim-overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.35);
+	z-index: 1;
+}
+
+/* ── Vignette ───────────────────────────────────── */
+.vignette {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	background: radial-gradient(ellipse at center, transparent 40%, rgba(45, 10, 30, 0.6) 80%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* ── 3D Scene ───────────────────────────────────── */
+.scene-container {
+	position: relative;
+	z-index: 3;
+	width: 60vw;
+	min-width: 320px;
+	max-width: 900px;
+	flex: 1;
+	max-height: 60vh;
+	min-height: 350px;
+	margin: 0 auto;
+}
+
+/* ── Track info ─────────────────────────────────── */
+.track-info {
+	position: relative;
+	z-index: 4;
+	text-align: center;
+	padding: 0 1rem 1.5rem;
+	user-select: none;
+}
+
+.track-info .title {
+	font-family: 'Space Mono', monospace;
+	font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+	margin-bottom: 0.25rem;
+}
+
+.track-info .artist {
+	font-family: 'Inter', sans-serif;
+	font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+	font-weight: 300;
+	opacity: 0.7;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.track-info .counter {
+	font-family: 'Space Mono', monospace;
+	font-size: 0.7rem;
+	opacity: 0.4;
+	margin-top: 0.5rem;
+	letter-spacing: 0.1em;
+}
+
+/* ── Transport controls ─────────────────────────── */
+.transport {
+	position: relative;
+	z-index: 4;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.5rem;
+	padding-bottom: clamp(2rem, 5vh, 4rem);
+}
+
+.transport-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 50%;
+	color: #fff;
+	cursor: pointer;
+	transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
+.transport-btn:hover {
+	background: rgba(255, 51, 102, 0.18);
+	border-color: rgba(255, 64, 129, 0.35);
+	transform: scale(1.08);
+}
+
+.transport-btn:active {
+	transform: scale(0.95);
+}
+
+.transport-btn.secondary,
+.transport-btn.shuffle {
+	width: 44px;
+	height: 44px;
+}
+
+.transport-btn.primary {
+	width: 64px;
+	height: 64px;
+}
+
+.transport-btn svg {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+}
+
+.transport-btn.primary svg {
+	width: 26px;
+	height: 26px;
+}
+
+/* ── YouTube embed — handled by YouTubePlayer.svelte ── */
+/* Removed: global .youtube-container rules were overriding
+   the scoped component styles (opacity:0, z-index:-1 etc).
+   All YouTube container styling now lives in the component. */
+
+/* ── Animated gradient background ───────────────── */
+@keyframes gradientShift {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+.gradient-bg {
+	background-size: 400% 400%;
+	animation: gradientShift 12s ease infinite;
+}
+
+/* ── Fade transitions ───────────────────────────── */
+.fade-enter {
+	opacity: 0;
+}
+.fade-active {
+	opacity: 1;
+	transition: opacity 1s ease-in-out;
+}
+.fade-leave {
+	opacity: 0;
+	transition: opacity 1s ease-in-out;
+}
+
+/* ── Dim on pause ───────────────────────────────── */
+.paused-dim {
+	filter: brightness(0.7);
+	transition: filter 0.6s ease;
+}
+.playing-bright {
+	filter: brightness(1);
+	transition: filter 0.6s ease;
+}
